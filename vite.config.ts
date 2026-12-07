@@ -17,7 +17,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       strategies: 'generateSW',
-      injectRegister: 'auto',
+      injectRegister: false,
       includeManifestIcons: false,
       manifest: {
         name: '日迹',
@@ -39,6 +39,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,webmanifest}'],
         navigateFallback: '/riji/index.html',
         cleanupOutdatedCaches: true,
+        // 新版本安装后立即接管，避免 iOS 主屏幕应用长期停留在旧版本
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],

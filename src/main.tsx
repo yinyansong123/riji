@@ -6,8 +6,11 @@ import './styles/typography.css';
 import './ui/button.css';
 import './ui/controls.css';
 import { App } from './App';
+import { setupPwaUpdates } from './pwa';
 
 const root = document.getElementById('app');
 if (root) {
   render(<App />, root);
 }
+
+setupPwaUpdates();

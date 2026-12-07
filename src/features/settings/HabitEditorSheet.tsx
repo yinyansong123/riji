@@ -26,6 +26,7 @@ export function HabitEditorSheet({ open, habitId, onClose, onDeleted }: HabitEdi
   const [form, setForm] = useState<HabitForm>(() => emptyForm(habits));
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -51,8 +52,10 @@ export function HabitEditorSheet({ open, habitId, onClose, onDeleted }: HabitEdi
   };
 
   const remove = async () => {
-    if (!habit) return;
+    if (!habit || deleting) return;
+    setDeleting(true);
     const ok = await actions.removeHabit(habit.id);
+    setDeleting(false);
     setConfirming(false);
     if (ok) {
       toast(`已删除「${habit.name}」`);
@@ -116,6 +119,7 @@ export function HabitEditorSheet({ open, habitId, onClose, onDeleted }: HabitEdi
         message={<>会同时删除它的全部 <b>{recordCount}</b> 条打卡记录和备注，且无法恢复。只是暂时不想做，可以改用「归档」。</>}
         confirmLabel="删除"
         danger
+        busy={deleting}
         onConfirm={() => void remove()}
         onCancel={() => setConfirming(false)}
       />

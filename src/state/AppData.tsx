@@ -11,6 +11,8 @@ import { useToday } from './useToday';
 export type EntryCompute = (prev: Entry | undefined, now: Date) => Entry | null;
 
 export interface AppActions {
+  /** 从数据库重新载入；成功返回 true */
+  readonly reload: () => Promise<boolean>;
   readonly writeEntry: (habit: Habit, date: LocalDate, compute: EntryCompute) => Promise<void>;
   readonly saveHabit: (habit: Habit) => Promise<boolean>;
   readonly removeHabit: (id: string) => Promise<boolean>;
@@ -65,13 +67,15 @@ export function AppDataProvider({ children }: { readonly children: ComponentChil
     setSnap(snapRef.current);
   }, []);
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async (): Promise<boolean> => {
     try {
       const loaded = await loadSnapshot();
       commit(() => loaded);
       setStatus('ready');
+      return true;
     } catch {
       setStatus('error');
+      return false;
     }
   }, [commit]);
 
@@ -95,8 +99,8 @@ export function AppDataProvider({ children }: { readonly children: ComponentChil
   );
 
   const actions = useMemo(
-    () => createActions({ commit, read: () => snapRef.current, guard, reload, today }),
-    [commit, guard, reload, today],
+    () => createActions({ commit, read: () => snapRef.current, guard, reload, toast, today }),
+    [commit, guard, reload, toast, today],
   );
 
   const value = useMemo<AppData>(
@@ -121,12 +125,23 @@ interface ActionDeps {
   readonly commit: Commit;
   readonly read: () => Snapshot;
   readonly guard: Guard;
-  readonly reload: () => Promise<void>;
+  readonly reload: () => Promise<boolean>;
+  readonly toast: (text: string) => void;
   readonly today: LocalDate;
 }
 
-function createActions({ commit, read, guard, reload, today }: ActionDeps): AppActions {
+// 写入已成功、仅刷新失败时的提示
+const REFRESH_FAILED = '已保存，但界面刷新失败，请重新打开';
+
+function createActions({ commit, read, guard, reload, toast, today }: ActionDeps): AppActions {
+  /** 写入成功后刷新；刷新失败单独提示，不误报为写入失败 */
+  const refreshAfterWrite = async (written: boolean): Promise<boolean> => {
+    if (!written) return false;
+    if (!(await reload())) toast(REFRESH_FAILED);
+    return true;
+  };
   return {
+    reload,
     writeEntry: async (habit, date, compute) => {
       if (!canCheckIn(date, today)) return;
       const id = entryId(habit.id, date);
@@ -156,10 +171,8 @@ function createActions({ commit, read, guard, reload, today }: ActionDeps): AppA
         if (next) commit((s) => ({ ...s, habits: replaceHabit(s.habits, next) }));
       }, '操作失败，请再试一次'),
     reorderHabits: async (orderedIds) => {
-      await guard(async () => {
-        await repo.updateHabitOrder(orderedIds);
-        await reload();
-      }, '调整顺序失败');
+      const written = await guard(() => repo.updateHabitOrder(orderedIds), '调整顺序失败');
+      await refreshAfterWrite(written);
     },
     markBackedUp: async (at) => {
       await guard(async () => {
@@ -167,11 +180,10 @@ function createActions({ commit, read, guard, reload, today }: ActionDeps): AppA
         commit((s) => ({ ...s, lastBackupAt: at.toISOString() }));
       }, '没能记录备份时间');
     },
-    restoreBackup: (backup) =>
-      guard(async () => {
-        await repo.replaceAll(backup);
-        await reload();
-      }, '导入失败，现有数据未改动'),
+    restoreBackup: async (backup) => {
+      const written = await guard(() => repo.replaceAll(backup), '导入失败，现有数据未改动');
+      return refreshAfterWrite(written);
+    },
   };
 }
 

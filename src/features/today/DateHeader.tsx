@@ -1,5 +1,5 @@
 import type { LocalDate, Progress } from '../../domain';
-import { englishDateLine, monthDay, weekdayZh } from '../../ui/format';
+import { englishDateLine, monthDay } from '../../ui/format';
 
 interface DateHeaderProps {
   readonly date: LocalDate;
@@ -20,7 +20,6 @@ export function DateHeader({ date, isToday, progress }: DateHeaderProps) {
         <span class="date-unit">月</span>
         <span class="display date-num">{day}</span>
         <span class="date-unit">日</span>
-        <span class="date-weekday">{weekdayZh(date)}</span>
       </h1>
       {progress.total > 0 && (
         <div class="date-progress">

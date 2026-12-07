@@ -26,16 +26,6 @@
   font-size: 1.5rem;
 }
 
-.date-weekday {
-  align-self: center;
-  margin-left: auto;
-  padding: 4px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-}
-
 .date-progress {
   margin-top: 18px;
 }

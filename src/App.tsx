@@ -4,9 +4,10 @@ import { SettingsPage } from './features/settings/SettingsPage';
 import { HabitDetailSheet } from './features/stats/HabitDetailSheet';
 import { StatsPage } from './features/stats/StatsPage';
 import { TodayPage } from './features/today/TodayPage';
-import { AppDataProvider } from './state/AppData';
+import { AppDataProvider, useAppData } from './state/AppData';
 import { NavContext, type Nav } from './state/nav';
 import { InkDefs } from './ui/InkDefs';
+import { LoadError } from './ui/LoadError';
 import { TabBar, type TabKey } from './ui/TabBar';
 import { ToastProvider } from './ui/Toast';
 
@@ -19,6 +20,7 @@ interface Overlay {
 const CLOSED: Overlay = { open: false, habitId: null };
 
 function Shell() {
+  const { status, actions } = useAppData();
   const [tab, setTab] = useState<TabKey>('today');
   const [editor, setEditor] = useState<Overlay>(CLOSED);
   const [detail, setDetail] = useState<Overlay>(CLOSED);
@@ -45,9 +47,10 @@ function Shell() {
     <NavContext.Provider value={nav}>
       <InkDefs />
       <main class="app-shell">
-        {tab === 'today' && <TodayPage backupDismissed={backupDismissed} onDismissBackup={() => setBackupDismissed(true)} />}
-        {tab === 'stats' && <StatsPage />}
-        {tab === 'settings' && <SettingsPage />}
+        {status === 'error' && <LoadError onRetry={actions.reload} />}
+        {status !== 'error' && tab === 'today' && <TodayPage backupDismissed={backupDismissed} onDismissBackup={() => setBackupDismissed(true)} />}
+        {status !== 'error' && tab === 'stats' && <StatsPage />}
+        {status !== 'error' && tab === 'settings' && <SettingsPage />}
       </main>
       <TabBar active={tab} onChange={goTab} />
       <HabitDetailSheet open={detail.open} habitId={detail.habitId} onClose={closeDetail} onEdit={nav.openEditor} />

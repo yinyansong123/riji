@@ -1,0 +1,21 @@
+.load-error {
+  padding-top: 14vh;
+}
+
+.load-error-title {
+  margin: 12px 0 18px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.load-error-text {
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 1rem;
+  line-height: 2.4rem;
+  color: var(--ink-2);
+}
+
+.load-error-text:last-of-type {
+  margin-bottom: 32px;
+}

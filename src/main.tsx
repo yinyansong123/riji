@@ -1,5 +1,10 @@
 import { render } from 'preact';
 import './styles/fonts.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/typography.css';
+import './ui/button.css';
+import './ui/controls.css';
 import { App } from './App';
 
 const root = document.getElementById('app');

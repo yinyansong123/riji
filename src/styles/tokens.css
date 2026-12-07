@@ -1,0 +1,91 @@
+/* 设计 tokens：纸感手账（SPEC §5.2） */
+:root {
+  color-scheme: light;
+
+  --paper: #f5f0e6;
+  --card: #fbf8f2;
+  --ink: #2a2622;
+  --ink-2: #7a7168;
+  --ink-3: #a99f93;
+  --line: #e4dccd;
+  --line-strong: #d3c8b5;
+  --wash: rgba(42, 38, 34, 0.05);
+  --scrim: rgba(36, 31, 26, 0.34);
+  --danger: #a4492f;
+  --on-ink: #fbf8f2;
+
+  --shadow-note: 0 1px 0 rgba(42, 38, 34, 0.04), 0 8px 18px -12px rgba(60, 44, 24, 0.28);
+  --shadow-lift: 0 -10px 40px -18px rgba(42, 30, 18, 0.35);
+  --grain-opacity: 0.04;
+  --grain-tint: 0;
+
+  --c-mist: #6f8faf;
+  --c-moss: #7a8f5b;
+  --c-brick: #b5654a;
+  --c-mustard: #c49a3a;
+  --c-lotus: #9a7fa6;
+  --c-celadon: #5e9c92;
+  --c-rose: #c07a86;
+  --c-graphite: #5e5a55;
+
+  --radius-card: 18px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --radius-cell: 3px;
+  --radius-field: 12px;
+
+  --font-display: 'Fraunces Variable', 'Songti SC', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-display: 4.25rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-section: 40px;
+  --gutter: 18px;
+
+  --dur-fast: 150ms;
+  --dur-normal: 300ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --tabbar-h: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --paper: #1a1816;
+    --card: #23201d;
+    --ink: #ece5d9;
+    --ink-2: #9a9187;
+    --ink-3: #6e665e;
+    --line: #35302b;
+    --line-strong: #463f38;
+    --wash: rgba(236, 229, 217, 0.06);
+    --scrim: rgba(0, 0, 0, 0.55);
+    --danger: #d9785c;
+    --on-ink: #1a1816;
+
+    --shadow-note: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 22px -14px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 -10px 40px -16px rgba(0, 0, 0, 0.8);
+    --grain-opacity: 0.035;
+    --grain-tint: 1;
+
+    --c-mist: #86a3c0;
+    --c-moss: #93a873;
+    --c-brick: #cc7d62;
+    --c-mustard: #d8b052;
+    --c-lotus: #b398be;
+    --c-celadon: #76b3a9;
+    --c-rose: #d4949f;
+    --c-graphite: #9a948d;
+  }
+}

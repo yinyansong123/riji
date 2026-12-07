@@ -1,0 +1,57 @@
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.dialog-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity var(--dur-normal) var(--ease-out-expo);
+}
+
+.dialog {
+  position: relative;
+  width: min(100%, 340px);
+  padding: 24px 22px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-note), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: transform var(--dur-normal) var(--ease-out-expo), opacity var(--dur-fast);
+}
+
+.is-open .dialog-scrim,
+.is-open .dialog {
+  opacity: 1;
+}
+
+.is-open .dialog {
+  transform: none;
+}
+
+.dialog-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.dialog-message {
+  margin-top: var(--space-2);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

@@ -1,0 +1,112 @@
+.segmented {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--wash);
+}
+
+.segmented-item {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  transition: color var(--dur-fast);
+}
+
+.segmented-item.is-active {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 0 var(--line), 0 4px 10px -6px rgba(40, 28, 16, 0.35);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.stepper-btn {
+  color: var(--ink);
+}
+
+.stepper-value {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-width: 56px;
+}
+
+.stepper-value .num {
+  font-size: 1.375rem;
+  font-weight: 450;
+}
+
+.stepper-suffix {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.field-label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-field);
+  background: var(--paper);
+  font-size: 16px;
+}
+
+/* 横线信纸 */
+.field-textarea {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-field);
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px);
+  background-position: 0 4px;
+  background-attachment: local;
+  font-size: 16px;
+  line-height: 32px;
+  resize: none;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  border-color: var(--ink-2);
+  outline: none;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  text-align: right;
+  color: var(--ink-3);
+}
+
+.field-error {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-field);
+  background: color-mix(in srgb, var(--danger) 10%, var(--card));
+  font-size: 0.875rem;
+  color: var(--danger);
+}

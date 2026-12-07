@@ -1,0 +1,149 @@
+/* 打卡项编辑 */
+.editor {
+  padding-bottom: 8px;
+}
+
+.editor-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--hc) 7%, var(--paper));
+}
+
+.editor-preview-name.is-placeholder {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.editor-preview-name {
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editor-preview .habit-badge {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid color-mix(in srgb, var(--hc) 26%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hc) 16%, var(--card));
+  font-size: 1.4rem;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 0 -12px;
+}
+
+.emoji-option {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 1.35rem;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.emoji-option:active {
+  transform: scale(0.88);
+}
+
+.emoji-option.is-active {
+  background: color-mix(in srgb, var(--hc) 18%, var(--card));
+  box-shadow: inset 0 0 0 1.5px var(--hc);
+}
+
+.emoji-custom {
+  margin-top: 10px;
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 0 -12px;
+}
+
+.color-dot {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 52px;
+  min-width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.color-dot::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--hc);
+  transition: transform var(--dur-normal) var(--ease-out-expo);
+}
+
+.color-dot::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border: 1.5px solid var(--hc);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: transform var(--dur-normal) var(--ease-out-expo), opacity var(--dur-fast);
+}
+
+.color-dot.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+
+.color-dot.is-active::before {
+  transform: scale(0.86);
+}
+
+.field-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.day-chips {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.day-chip {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.day-chip.is-active {
+  border-color: var(--hc);
+  background: var(--hc);
+  color: var(--card);
+  font-weight: 600;
+}
+
+.editor-danger {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}

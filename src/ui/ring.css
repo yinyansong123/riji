@@ -1,0 +1,88 @@
+.ring {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+
+.ring svg {
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--hc, var(--ink));
+  stroke-width: 1.7;
+  opacity: 0.7;
+}
+
+.ring-ink,
+.ring-bleed,
+.ring-check {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ring-ink {
+  fill: var(--hc, var(--ink));
+  opacity: 0;
+  transform: scale(0.15);
+  transition: transform 460ms var(--ease-out-expo), opacity 200ms ease-out;
+}
+
+.ring-bleed {
+  fill: var(--hc, var(--ink));
+  opacity: 0;
+}
+
+.ring-check {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5) rotate(-12deg);
+  transition: transform 360ms var(--ease-out-expo) 90ms, opacity 160ms ease-out 90ms;
+}
+
+.ring.is-done .ring-ink {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ring.is-done .ring-check {
+  opacity: 1;
+  transform: none;
+}
+
+.ring.is-fresh .ring-bleed {
+  animation: ink-spread 640ms var(--ease-out-expo);
+}
+
+.ring:active:not(:disabled) svg {
+  transform: scale(0.92);
+}
+
+.ring svg {
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.ring:disabled {
+  opacity: 0.35;
+}
+
+@keyframes ink-spread {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}

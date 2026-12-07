@@ -57,9 +57,10 @@ export function TodayPage({ backupDismissed, onDismissBackup }: TodayPageProps) 
         <p class="day-empty">这天没有安排的打卡，歇一歇也好。</p>
       ) : (
         <ul class="habit-list" aria-label="打卡列表">
-          {planned.map((h) => (
+          {planned.map((h, i) => (
             <HabitCard
               key={h.id}
+              index={i}
               habit={h}
               date={selected}
               entries={byHabit.get(h.id) ?? []}

@@ -1,9 +1,19 @@
-import { parseLocalDate } from '../../domain';
+import { currentStreak, parseLocalDate, type Entry, type Habit, type LocalDate } from '../../domain';
 import { useAppData } from '../../state/AppData';
 import { useNav } from '../../state/nav';
 import { Button } from '../../ui/Button';
 import { StatsCard } from './StatsCard';
 import './stats.css';
+
+/** 主卡：当前连续最长的那个（并列取排序靠前的），都为 0 时取第一个 */
+function pickFeatured(habits: readonly Habit[], byHabit: ReadonlyMap<string, readonly Entry[]>, today: LocalDate): Habit | undefined {
+  let best: { habit: Habit; value: number } | undefined;
+  for (const habit of habits) {
+    const value = currentStreak(habit, byHabit.get(habit.id) ?? [], today).value;
+    if (!best || value > best.value) best = { habit, value };
+  }
+  return best?.habit;
+}
 
 /** 统计页 */
 export function StatsPage() {
@@ -13,6 +23,8 @@ export function StatsPage() {
   const active = habits.filter((h) => !h.archived);
   const [y, m] = parseLocalDate(today);
   const monthPrefix = `${y}-${String(m).padStart(2, '0')}`;
+  const featured = pickFeatured(active, byHabit, today);
+  const ordered = featured ? [featured, ...active.filter((h) => h !== featured)] : active;
   const monthChecks = entries.filter((e) => e.date.startsWith(monthPrefix) && e.count > 0).length;
 
   return (
@@ -37,8 +49,15 @@ export function StatsPage() {
         </div>
       ) : (
         <ul class="stat-list">
-          {active.map((h) => (
-            <StatsCard key={h.id} habit={h} entries={byHabit.get(h.id) ?? []} today={today} onOpen={() => nav.openDetail(h.id)} />
+          {ordered.map((h) => (
+            <StatsCard
+              key={h.id}
+              habit={h}
+              entries={byHabit.get(h.id) ?? []}
+              today={today}
+              featured={h === featured}
+              onOpen={() => nav.openDetail(h.id)}
+            />
           ))}
         </ul>
       )}

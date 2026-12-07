@@ -1,0 +1,88 @@
+/* 计数型胶囊步进器：− | 5/8 | + */
+.counter {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--hc) 40%, var(--line));
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  isolation: isolate;
+}
+
+/* 进度底色：随计数从左铺开，达标后填满成习惯色 */
+.counter-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--hc) 16%, var(--card));
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-out-expo), opacity var(--dur-fast);
+}
+
+.counter.is-done {
+  border-color: var(--hc);
+}
+
+.counter.is-done .counter-fill {
+  background: var(--hc);
+}
+
+.counter-btn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  color: var(--ink-2);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.counter-btn:active:not(:disabled),
+.counter-value:active {
+  transform: scale(0.88);
+}
+
+.counter-btn:disabled {
+  opacity: 0.3;
+}
+
+.counter-inc {
+  color: var(--hc);
+}
+
+.counter-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 38px;
+  padding: 0 2px;
+  line-height: 44px;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.counter-num {
+  display: inline-block;
+  font-size: 1.1875rem;
+  font-weight: 520;
+  animation: count-bump 320ms var(--ease-out-expo);
+}
+
+.counter-target {
+  margin-left: 1px;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.counter.is-done .counter-btn,
+.counter.is-done .counter-num,
+.counter.is-done .counter-target {
+  color: var(--card);
+}
+
+@keyframes count-bump {
+  from {
+    opacity: 0.4;
+    transform: scale(1.45);
+  }
+}

@@ -8,6 +8,7 @@ import { Sheet } from '../../ui/Sheet';
 import { useToast } from '../../ui/Toast';
 import { EntrySheet, type EntryTarget } from '../today/EntrySheet';
 import { MonthCalendar } from './MonthCalendar';
+import { StreakFigure } from './StatsCard';
 import { NoteTimeline } from './NoteTimeline';
 import { totalDone } from './statsModel';
 import { YearHeatmap } from './YearHeatmap';
@@ -33,8 +34,7 @@ function DetailHero({ habit, entries, today }: { habit: Habit; entries: readonly
     <section class="detail-hero">
       <p class="eyebrow">CURRENT STREAK</p>
       <p class="detail-streak">
-        <span class="display detail-streak-num">{s.current.value}</span>
-        <span class="detail-streak-unit">{streakUnit(s.current)} 连续</span>
+        <StreakFigure streak={s.current} size="hero" />
       </p>
       <dl class="detail-figures">
         <div>

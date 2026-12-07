@@ -1,4 +1,4 @@
-import { Icon } from './Icon';
+import { TabIcon } from './TabIcon';
 import './tabbar.css';
 
 export type TabKey = 'today' | 'stats' | 'settings';
@@ -27,7 +27,7 @@ export function TabBar({ active, onChange }: TabBarProps) {
             aria-current={active === t.key ? 'page' : undefined}
             onClick={() => onChange(t.key)}
           >
-            <Icon name={t.icon} />
+            <TabIcon name={t.icon} />
             <span class="tab-label">{t.label}</span>
           </button>
         ))}

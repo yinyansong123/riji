@@ -20,7 +20,25 @@ interface HabitCardProps {
   readonly date: LocalDate;
   readonly entries: readonly Entry[];
   readonly entry: Entry | undefined;
+  /** 列表中的位置，用于初次出现时错开淡入 */
+  readonly index: number;
   readonly onLongPress: () => void;
+}
+
+// 错开淡入最多计到第 5 张，保证整体时长 < 400ms
+const STAGGER_CAP = 4;
+
+/** 名称上的手写划线；完成时从左到右描出 */
+function Strike() {
+  return (
+    <span class="habit-strike" aria-hidden="true">
+      <span class="habit-strike-ink">
+        <svg viewBox="0 0 100 12" preserveAspectRatio="none">
+          <path d="M1 7.2C14 5.4 27 8.6 41 6.6S69 4.9 82 6.9 96 6.4 99 5.6" vector-effect="non-scaling-stroke" />
+        </svg>
+      </span>
+    </span>
+  );
 }
 
 function MetaLine({ habit, entries, date, today }: { habit: Habit; entries: readonly Entry[]; date: LocalDate; today: LocalDate }) {
@@ -40,7 +58,7 @@ function MetaLine({ habit, entries, date, today }: { habit: Habit; entries: read
 }
 
 /** 今天页的习惯卡片：右侧打卡，长按写备注，计数型可左滑减一 */
-export function HabitCard({ habit, date, entries, entry, onLongPress }: HabitCardProps) {
+export function HabitCard({ habit, date, entries, entry, index, onLongPress }: HabitCardProps) {
   const { today, actions } = useAppData();
   const isCount = habit.kind === 'count';
   const dec = () => void actions.writeEntry(habit, date, (prev, now) => adjustCount(habit, prev, date, -1, now));
@@ -51,7 +69,7 @@ export function HabitCard({ habit, date, entries, entry, onLongPress }: HabitCar
   const done = isDone(habit, entry);
 
   return (
-    <li class="habit-slot" style={hueStyle(habit.color)}>
+    <li class="habit-slot" style={{ ...hueStyle(habit.color), '--i': Math.min(index, STAGGER_CAP) }}>
       {canDec && (
         <span class="habit-swipe-hint num" aria-hidden="true" style={{ opacity: Math.min(1, -dragX / 56) }}>
           −1
@@ -67,7 +85,12 @@ export function HabitCard({ habit, date, entries, entry, onLongPress }: HabitCar
           {habit.emoji}
         </span>
         <div class="habit-main">
-          <h3 class="habit-name">{habit.name}</h3>
+          <h3 class="habit-name">
+            <span class="habit-name-text">
+              {habit.name}
+              <Strike />
+            </span>
+          </h3>
           <MetaLine habit={habit} entries={entries} date={date} today={today} />
           {entry?.note && <p class="habit-note">{entry.note}</p>}
         </div>

@@ -5,3 +5,4 @@ coverage
 screenshots
 *.log
 .DS_Store
+screenshots-before

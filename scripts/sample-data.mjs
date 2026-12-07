@@ -82,3 +82,18 @@ export function buildSampleData(now = new Date(), days = 130) {
   const lastBackupAt = new Date(today.getTime() - 20 * DAY_MS).toISOString();
   return { habits, entries, lastBackupAt };
 }
+
+/** "当天全部完成"场景：把今天计划中的未归档习惯都打满，并视为刚备份过（不显示提醒条） */
+export function withTodayAllDone(data, now = new Date()) {
+  const today = dayAt(now, 0);
+  const key = toLocal(today);
+  const planned = data.habits.filter(
+    (h) => !h.archived && (h.frequency.type !== 'weekdays' || h.frequency.days.includes(today.getDay())),
+  );
+  const rest = data.entries.filter((e) => e.date !== key || !planned.some((h) => h.id === e.habitId));
+  const done = planned.map((h) => {
+    const prev = data.entries.find((e) => e.habitId === h.id && e.date === key);
+    return { ...prev, id: `${h.id}_${key}`, habitId: h.id, date: key, count: h.target, updatedAt: today.toISOString() };
+  });
+  return { ...data, entries: [...rest, ...done], lastBackupAt: now.toISOString() };
+}

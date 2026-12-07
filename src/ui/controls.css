@@ -13,7 +13,6 @@
   border-radius: var(--radius-pill);
   font-size: 0.9375rem;
   color: var(--ink-2);
-  transition: color var(--dur-fast);
 }
 
 .segmented-item.is-active {

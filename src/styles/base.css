@@ -116,6 +116,18 @@ p {
   padding-left: max(var(--gutter), env(safe-area-inset-left));
 }
 
+/* 切换 Tab：内容轻微淡入上移 */
+.page-enter {
+  animation: page-in 280ms var(--ease-out-expo) backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 .ink-defs {
   position: absolute;
   width: 0;

@@ -14,8 +14,15 @@
   --danger: #a4492f;
   --on-ink: #fbf8f2;
 
-  --shadow-note: 0 1px 0 rgba(42, 38, 34, 0.04), 0 8px 18px -12px rgba(60, 44, 24, 0.28);
+  --vermilion: #c0432c;
+  --tab-bg: rgba(245, 240, 230, 0.78);
+
+  /* 三级 elevation：贴平（已完成 / 列表行）→ 便签 → 浮起（弹层、主卡） */
+  --shadow-1: 0 1px 0 rgba(42, 38, 34, 0.035);
+  --shadow-2: 0 1px 0 rgba(42, 38, 34, 0.04), 0 8px 18px -12px rgba(60, 44, 24, 0.28);
+  --shadow-3: 0 1px 0 rgba(42, 38, 34, 0.04), 0 18px 34px -20px rgba(60, 40, 18, 0.42);
   --shadow-lift: 0 -10px 40px -18px rgba(42, 30, 18, 0.35);
+  --shadow-note: var(--shadow-2);
   --grain-opacity: 0.04;
   --grain-tint: 0;
 
@@ -28,11 +35,13 @@
   --c-rose: #c07a86;
   --c-graphite: #5e5a55;
 
+  /* 圆角分级：热力格 3 / 控件 12 / 卡片 18 / 弹层 24 / 胶囊 */
+  --radius-cell: 3px;
+  --radius-sm: 12px;
   --radius-card: 18px;
   --radius-sheet: 24px;
   --radius-pill: 999px;
-  --radius-cell: 3px;
-  --radius-field: 12px;
+  --radius-field: var(--radius-sm);
 
   --font-display: 'Fraunces Variable', 'Songti SC', Georgia, serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
@@ -63,7 +72,7 @@
     color-scheme: dark;
 
     --paper: #1a1816;
-    --card: #23201d;
+    --card: #25221f;
     --ink: #ece5d9;
     --ink-2: #9a9187;
     --ink-3: #6e665e;
@@ -74,8 +83,14 @@
     --danger: #d9785c;
     --on-ink: #1a1816;
 
-    --shadow-note: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 22px -14px rgba(0, 0, 0, 0.7);
+    --vermilion: #e0694f;
+    --tab-bg: rgba(26, 24, 22, 0.76);
+
+    --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.18);
+    --shadow-2: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 22px -14px rgba(0, 0, 0, 0.7);
+    --shadow-3: 0 1px 0 rgba(0, 0, 0, 0.3), 0 20px 36px -18px rgba(0, 0, 0, 0.85);
     --shadow-lift: 0 -10px 40px -16px rgba(0, 0, 0, 0.8);
+    --shadow-note: var(--shadow-2);
     --grain-opacity: 0.035;
     --grain-tint: 1;
 

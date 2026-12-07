@@ -22,7 +22,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--card);
-  box-shadow: var(--shadow-note), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-3), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(12px) scale(0.97);
   transition: transform var(--dur-normal) var(--ease-out-expo), opacity var(--dur-fast);

@@ -1,0 +1,172 @@
+/* 手账邮戳与盖章庆祝 */
+.stamp {
+  position: relative;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  margin: 2px -6px -26px 0;
+  color: var(--vermilion);
+  transform: rotate(-9deg);
+}
+
+.stamp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stamp-rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  opacity: 0.82;
+}
+
+.stamp-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-dasharray: 2.2 2.4;
+  opacity: 0.6;
+}
+
+.stamp-tick {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.3;
+}
+
+.stamp-tick.is-on {
+  stroke-width: 3.4;
+  opacity: 0.95;
+}
+
+.stamp text {
+  fill: currentColor;
+}
+
+.stamp-label {
+  letter-spacing: 0.16em;
+  opacity: 0.75;
+}
+
+.stamp-small {
+  font-family: var(--font-display);
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.stamp-small--full {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.stamp-num {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 460;
+  font-variant-numeric: lining-nums;
+}
+
+.stamp-of {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.stamp-word {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* 实心朱红章：图形镂空成纸色 */
+.stamp-disc {
+  fill: currentColor;
+  opacity: 0.92;
+}
+
+.stamp.is-full .stamp-rim,
+.stamp.is-full .stamp-inner,
+.stamp.is-full .stamp-tick {
+  stroke: var(--paper);
+}
+
+.stamp.is-full .stamp-rim {
+  stroke-width: 1.4;
+  opacity: 0.9;
+  r: 43.5px;
+}
+
+.stamp.is-full .stamp-tick {
+  opacity: 0.9;
+}
+
+.stamp.is-full text {
+  fill: var(--paper);
+}
+
+.stamp.is-stamping .stamp-svg {
+  animation: stamp-press 520ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-16deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.93) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 庆祝：纸屑与墨点散开（< 1s，只播一次） */
+.burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+}
+
+.burst-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--tone);
+  opacity: 0;
+  animation: burst-fly 820ms var(--ease-out-expo) 240ms both;
+}
+
+.burst-piece.is-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+}
+
+.burst-piece.is-chip {
+  width: 9px;
+  height: 5px;
+  margin: -2.5px 0 0 -4.5px;
+  border-radius: 1px;
+}
+
+@keyframes burst-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(1);
+  }
+}

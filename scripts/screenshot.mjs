@@ -3,7 +3,7 @@ import { execSync, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
-import { buildSampleData } from './sample-data.mjs';
+import { buildSampleData, withTodayAllDone } from './sample-data.mjs';
 
 const PORT = 4179;
 const ORIGIN = `http://localhost:${PORT}`;
@@ -120,6 +120,18 @@ async function captureSet(browser, size, theme, data) {
   await context.close();
 }
 
+/** 今天全部完成时的页面：确认实心印章 */
+async function captureAllDone(browser, size, theme, data) {
+  const { context, page } = await newPage(browser, size, theme);
+  await page.goto(APP_URL);
+  await page.waitForSelector('.empty-page');
+  await seed(page, withTodayAllDone(data));
+  await page.reload();
+  await page.waitForSelector('.stamp.is-full');
+  await shoot(page, size, theme, 'today-alldone');
+  await context.close();
+}
+
 async function main() {
   execSync('npm run build', { stdio: 'inherit' });
   mkdirSync(OUT_DIR, { recursive: true });
@@ -131,6 +143,7 @@ async function main() {
     for (const size of SIZES) {
       for (const theme of THEMES) {
         await captureSet(browser, size, theme, data);
+        await captureAllDone(browser, size, theme, data);
         process.stdout.write(`已截图 ${size.width} ${theme}\n`);
       }
     }

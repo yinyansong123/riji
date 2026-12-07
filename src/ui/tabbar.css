@@ -1,14 +1,15 @@
+/* 底部标签栏：半透明纸色 + 模糊，照顾 safe-area */
 .tabbar {
   position: fixed;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 40;
-  padding-bottom: env(safe-area-inset-bottom);
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  backdrop-filter: blur(14px) saturate(1.1);
+  padding-bottom: max(env(safe-area-inset-bottom), 4px);
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: var(--tab-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .tabbar-inner {
@@ -26,39 +27,65 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-height: 48px;
+  padding-bottom: 6px;
   color: var(--ink-3);
-  transition: color var(--dur-fast);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .tab-label {
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
 }
 
 .tab.is-active {
   color: var(--ink);
 }
 
-/* 选中标记：一笔手写的短横 */
+.tab-icon {
+  transition: transform var(--dur-normal) var(--ease-out-expo);
+}
+
+.tab.is-active .tab-icon {
+  transform: translateY(-1px);
+}
+
+/* 选中时线稿里填上一层墨（只过渡 opacity） */
+.tab-icon-fill,
+.tab-icon-solid {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0;
+  transition: opacity var(--dur-normal);
+}
+
+.tab.is-active .tab-icon-fill {
+  opacity: 0.14;
+}
+
+.tab.is-active .tab-icon-solid {
+  opacity: 1;
+}
+
+/* 选中标记：标签下方一粒墨点 */
 .tab::after {
   content: '';
   position: absolute;
-  bottom: 7px;
-  width: 14px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
   opacity: 0;
-  transform: scaleX(0.3);
+  transform: scale(0);
   transition: transform var(--dur-normal) var(--ease-out-expo), opacity var(--dur-fast);
 }
 
 .tab.is-active::after {
   opacity: 1;
-  transform: scaleX(1);
+  transform: scale(1);
 }
 
 .tab:active {

@@ -14,7 +14,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--card);
-  box-shadow: var(--shadow-note);
+  box-shadow: var(--shadow-2);
   list-style: none;
 }
 
@@ -87,7 +87,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--card);
-  box-shadow: var(--shadow-note);
+  box-shadow: var(--shadow-2);
 }
 
 .backup-last {

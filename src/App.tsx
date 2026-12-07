@@ -48,9 +48,13 @@ function Shell() {
       <InkDefs />
       <main class="app-shell">
         {status === 'error' && <LoadError onRetry={actions.reload} />}
-        {status !== 'error' && tab === 'today' && <TodayPage backupDismissed={backupDismissed} onDismissBackup={() => setBackupDismissed(true)} />}
-        {status !== 'error' && tab === 'stats' && <StatsPage />}
-        {status !== 'error' && tab === 'settings' && <SettingsPage />}
+        {status !== 'error' && (
+          <div class="page-enter" key={tab}>
+            {tab === 'today' && <TodayPage backupDismissed={backupDismissed} onDismissBackup={() => setBackupDismissed(true)} />}
+            {tab === 'stats' && <StatsPage />}
+            {tab === 'settings' && <SettingsPage />}
+          </div>
+        )}
       </main>
       <TabBar active={tab} onChange={goTab} />
       <HabitDetailSheet open={detail.open} habitId={detail.habitId} onClose={closeDetail} onEdit={nav.openEditor} />

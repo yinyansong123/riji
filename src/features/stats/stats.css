@@ -1,29 +1,15 @@
 /* 统计页与详情 */
-.page-head {
-  margin-bottom: 26px;
-}
-
-.page-head .page-title {
-  margin-top: 6px;
-}
-
-.page-lede {
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-}
-
-.page-lede .num {
-  font-size: 1.25rem;
-  color: var(--ink);
-}
-
 .stat-list {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 主卡与紧凑卡之间留出一拍 */
+.stat-item.is-featured {
+  margin-bottom: 10px;
 }
 
 .stat-card {
@@ -31,21 +17,35 @@
   grid-template-areas:
     'head heat'
     'hero heat'
-    'figs figs';
+    'figs heat';
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 6px 12px;
   width: 100%;
-  padding: 16px 16px 14px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--card);
-  box-shadow: var(--shadow-note);
+  box-shadow: var(--shadow-2);
   text-align: left;
   transition: transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .stat-card:active {
   transform: scale(0.985);
+}
+
+/* 主卡：更大的数字、更大的热力格、更高一级的阴影 */
+.stat-card--feature {
+  grid-template-areas:
+    'head head'
+    'hero heat'
+    'figs figs';
+  gap: 14px 12px;
+  padding: 18px 18px 16px;
+  border-color: color-mix(in srgb, var(--hc) 22%, var(--line));
+  background: color-mix(in srgb, var(--hc) 5%, var(--card));
+  box-shadow: var(--shadow-3);
 }
 
 .stat-head {
@@ -75,42 +75,46 @@
   color: var(--ink-3);
 }
 
+.stat-tag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--vermilion) 55%, transparent);
+  border-radius: 3px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--vermilion);
+  transform: rotate(-3deg);
+}
+
 .stat-hero {
   grid-area: hero;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.stat-hero-num {
-  font-size: 3.25rem;
-  font-weight: 330;
-  line-height: 0.85;
-  color: var(--hc);
-}
-
-.stat-hero-unit {
-  padding-bottom: 2px;
-  font-size: var(--text-xs);
-  line-height: 1.3;
-  color: var(--ink-2);
+  min-height: 30px;
 }
 
 .stat-card .heat {
   grid-area: heat;
-  align-self: start;
+}
+
+.stat-card--feature .heat {
+  align-self: end;
 }
 
 .stat-figures {
   grid-area: figs;
   display: flex;
+  gap: 16px;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.stat-card--feature .stat-figures {
   gap: 28px;
-  margin-top: 12px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px dashed var(--line-strong);
   font-size: var(--text-sm);
-  color: var(--ink-2);
 }
 
 .stat-figures > span {
@@ -120,15 +124,81 @@
 }
 
 .stat-figures .num {
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink);
 }
 
+.stat-card--feature .stat-figures .num {
+  font-size: 1.125rem;
+}
+
 .stat-figures small {
-  margin-left: 6px;
+  margin-left: 4px;
   font-size: var(--text-xs);
   color: var(--ink-3);
+}
+
+/* 连续天数：数字 / 为 0 时的鼓励文案 */
+.streak-figure {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.streak-figure-num {
+  font-weight: 330;
+  line-height: 0.82;
+  color: var(--hc);
+}
+
+.streak-figure-unit {
+  padding-bottom: 1px;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.streak-figure--compact .streak-figure-num {
+  font-size: 2rem;
+}
+
+.streak-figure--feature .streak-figure-num {
+  font-size: clamp(4rem, 3rem + 5vw, 4.75rem);
+}
+
+.streak-figure--feature .streak-figure-unit {
+  font-size: var(--text-sm);
+}
+
+.streak-figure--hero .streak-figure-num {
+  font-size: 6.5rem;
+  font-weight: 300;
+}
+
+.streak-figure--hero .streak-figure-unit {
+  padding-bottom: 6px;
+  font-size: 1rem;
+}
+
+.streak-start {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hc);
+}
+
+.streak-start--compact {
+  font-size: 0.9375rem;
+}
+
+.streak-start--feature {
+  font-size: 1.25rem;
+}
+
+.streak-start--hero {
+  display: block;
+  padding: 10px 0 4px;
+  font-size: 1.5rem;
 }
 
 .stats-empty {
@@ -182,6 +252,16 @@
   background: transparent;
 }
 
+.heat--feature .heat-cols,
+.heat--feature .heat-col {
+  gap: 3px;
+}
+
+.heat--feature .heat-cell {
+  width: 10px;
+  height: 10px;
+}
+
 .heat--year .heat-cols,
 .heat--year .heat-col {
   gap: 3px;
@@ -193,19 +273,44 @@
 }
 
 .heat-months {
-  display: grid;
-  grid-auto-columns: 12px;
-  grid-auto-flow: column;
-  column-gap: 3px;
+  position: relative;
+  height: 14px;
   margin-bottom: 6px;
   font-size: 0.625rem;
+  line-height: 14px;
   white-space: nowrap;
   color: var(--ink-3);
 }
 
+/* 月份标签按列索引平移，左边对齐到该月第一列 */
+.heat-months span {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 年热力图：左侧固定星期列，右侧横向滚动并出血到弹层边缘 */
+.year-wrap {
+  display: flex;
+  gap: 6px;
+  margin-right: -22px;
+}
+
+.year-weekdays {
+  display: grid;
+  flex-shrink: 0;
+  grid-auto-rows: 12px;
+  row-gap: 3px;
+  padding-top: 20px;
+  font-size: 0.625rem;
+  line-height: 12px;
+  color: var(--ink-3);
+}
+
 .year-scroll {
-  margin: 0 -22px;
-  padding: 0 22px 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 22px 8px 0;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -230,19 +335,6 @@
   align-items: flex-end;
   gap: 10px;
   margin-top: 6px;
-}
-
-.detail-streak-num {
-  font-size: 6.5rem;
-  font-weight: 300;
-  line-height: 0.82;
-  color: var(--hc);
-}
-
-.detail-streak-unit {
-  padding-bottom: 6px;
-  font-size: 1rem;
-  color: var(--ink-2);
 }
 
 .detail-figures {

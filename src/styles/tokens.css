@@ -2,37 +2,37 @@
 :root {
   color-scheme: light;
 
-  --paper: #f5f0e6;
-  --card: #fbf8f2;
-  --ink: #2a2622;
-  --ink-2: #7a7168;
-  --ink-3: #a99f93;
-  --line: #e4dccd;
-  --line-strong: #d3c8b5;
-  --wash: rgba(42, 38, 34, 0.05);
-  --scrim: rgba(36, 31, 26, 0.34);
+  --paper: #eef1e9;
+  --card: #f8faf4;
+  --ink: #262b22;
+  --ink-2: #6b7268;
+  --ink-3: #9aa092;
+  --line: #dde3d6;
+  --line-strong: #c7d0bd;
+  --wash: rgba(38, 43, 34, 0.05);
+  --scrim: rgba(28, 32, 24, 0.34);
   --danger: #a4492f;
-  --on-ink: #fbf8f2;
+  --on-ink: #f8faf4;
 
-  --vermilion: #c0432c;
-  --tab-bg: rgba(245, 240, 230, 0.78);
+  --vermilion: #4f7a52;
+  --tab-bg: rgba(238, 241, 233, 0.78);
 
   /* 三级 elevation：贴平（已完成 / 列表行）→ 便签 → 浮起（弹层、主卡） */
-  --shadow-1: 0 1px 0 rgba(42, 38, 34, 0.035);
-  --shadow-2: 0 1px 0 rgba(42, 38, 34, 0.04), 0 8px 18px -12px rgba(60, 44, 24, 0.28);
-  --shadow-3: 0 1px 0 rgba(42, 38, 34, 0.04), 0 18px 34px -20px rgba(60, 40, 18, 0.42);
-  --shadow-lift: 0 -10px 40px -18px rgba(42, 30, 18, 0.35);
+  --shadow-1: 0 1px 0 rgba(38, 43, 34, 0.035);
+  --shadow-2: 0 1px 0 rgba(38, 43, 34, 0.04), 0 8px 18px -12px rgba(48, 62, 38, 0.28);
+  --shadow-3: 0 1px 0 rgba(38, 43, 34, 0.04), 0 18px 34px -20px rgba(44, 56, 30, 0.42);
+  --shadow-lift: 0 -10px 40px -18px rgba(36, 46, 28, 0.35);
   --shadow-note: var(--shadow-2);
   --grain-opacity: 0.04;
   --grain-tint: 0;
 
   --c-mist: #6f8faf;
-  --c-moss: #7a8f5b;
-  --c-brick: #b5654a;
+  --c-moss: #7a9a5e;
+  --c-brick: #a9693f;
   --c-mustard: #c49a3a;
-  --c-lotus: #9a7fa6;
-  --c-celadon: #5e9c92;
-  --c-rose: #c07a86;
+  --c-lotus: #8a7696;
+  --c-celadon: #5c8f8a;
+  --c-rose: #b56a78;
   --c-graphite: #5e5a55;
 
   /* 圆角分级：热力格 3 / 控件 12 / 卡片 18 / 弹层 24 / 胶囊 */
@@ -71,20 +71,20 @@
   :root {
     color-scheme: dark;
 
-    --paper: #1a1816;
-    --card: #25221f;
-    --ink: #ece5d9;
-    --ink-2: #9a9187;
-    --ink-3: #6e665e;
-    --line: #35302b;
-    --line-strong: #463f38;
-    --wash: rgba(236, 229, 217, 0.06);
+    --paper: #1a1d18;
+    --card: #22251f;
+    --ink: #e6ebe0;
+    --ink-2: #9aa192;
+    --ink-3: #666d5e;
+    --line: #343a2e;
+    --line-strong: #454c3c;
+    --wash: rgba(230, 235, 224, 0.06);
     --scrim: rgba(0, 0, 0, 0.55);
     --danger: #d9785c;
-    --on-ink: #1a1816;
+    --on-ink: #1a1d18;
 
-    --vermilion: #e0694f;
-    --tab-bg: rgba(26, 24, 22, 0.76);
+    --vermilion: #86b36f;
+    --tab-bg: rgba(26, 29, 24, 0.76);
 
     --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.18);
     --shadow-2: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 22px -14px rgba(0, 0, 0, 0.7);
@@ -95,12 +95,12 @@
     --grain-tint: 1;
 
     --c-mist: #86a3c0;
-    --c-moss: #93a873;
-    --c-brick: #cc7d62;
+    --c-moss: #8fb575;
+    --c-brick: #cc8560;
     --c-mustard: #d8b052;
-    --c-lotus: #b398be;
-    --c-celadon: #76b3a9;
-    --c-rose: #d4949f;
+    --c-lotus: #a996b5;
+    --c-celadon: #7ab3ab;
+    --c-rose: #cf96a0;
     --c-graphite: #9a948d;
   }
 }
